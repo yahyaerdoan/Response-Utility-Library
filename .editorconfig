@@ -80,6 +80,10 @@ dotnet_diagnostic.SA1633.severity = none # File should have a header
 # type IOperationResult<T> (a literal "<T>" can't appear in a filename).
 dotnet_diagnostic.SA1649.severity = none # File name should match first type name
 
+# Deprecations follow the SemVer policy instead: each [Obsolete] member is listed under "Deprecated"
+# in CHANGELOG.md and removed in the next major version.
+dotnet_diagnostic.S1133.severity = none # Do not forget to remove this deprecated code someday
+
 # dotnet_style_qualification_for_* = false above already means "don't prefix with this.".
 dotnet_diagnostic.SA1101.severity = none # Prefix local calls with this.
 

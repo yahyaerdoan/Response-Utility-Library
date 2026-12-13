@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.WebUtilities;
 using ResultHandler.Core.Abstractions;
 using ResultHandler.Core.Base;
+using ResultHandler.ErrorCodes;
 using ResultHandler.Facade;
 using ResultHandler.Mapping;
 
@@ -18,7 +19,7 @@ public sealed class ResultExceptionHandlerOptions
     public bool ExposeExceptionMessages { get; set; }
 
     /// <summary>
-    /// Whether the built-in answers carry a <see cref="ResultErrorCodes"/> code (<c>"Request.Invalid"</c>, <c>"Upstream.Failed"</c>,
+    /// Whether the built-in answers carry a <see cref="ResultErrorCodes"/> or <see cref="UpstreamErrorCodes"/> code (<c>"Request.Invalid"</c>, <c>"Upstream.Failed"</c>,
     /// <c>"Upstream.Timeout"</c>, <c>"Server.Error"</c>), written as the Problem Details <c>"code"</c>. Off by default, so existing responses stay the
     /// same; mapped exceptions set their own code with <c>WithCode</c>.
     /// </summary>
@@ -72,9 +73,9 @@ public sealed class ResultExceptionHandlerOptions
         var (fallback, code) = exception switch
         {
             BadHttpRequestException badRequest => (FromBadRequest(badRequest), ResultErrorCodes.InvalidRequest),
-            HttpRequestException => (ExposeExceptionMessages ? Result.BadGateway(exception.Message) : Result.BadGateway(), ResultErrorCodes.UpstreamFailed),
+            HttpRequestException => (ExposeExceptionMessages ? Result.BadGateway(exception.Message) : Result.BadGateway(), UpstreamErrorCodes.Failed),
             TimeoutException or TaskCanceledException { InnerException: TimeoutException } =>
-                (ExposeExceptionMessages ? Result.GatewayTimeout(exception.Message) : Result.GatewayTimeout(), ResultErrorCodes.UpstreamTimeout),
+                (ExposeExceptionMessages ? Result.GatewayTimeout(exception.Message) : Result.GatewayTimeout(), UpstreamErrorCodes.Timeout),
             _ => (ExposeExceptionMessages ? Result.InternalServerError(exception.Message) : Result.InternalServerError(), ResultErrorCodes.ServerError),
         };
 

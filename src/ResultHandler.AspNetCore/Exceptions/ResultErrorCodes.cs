@@ -10,13 +10,13 @@ public static class ResultErrorCodes
     [ErrorCode(ResultStatus.BadRequest, "The request couldn't be read, for example malformed JSON or a parameter of the wrong type.", General = true)]
     public const string InvalidRequest = "Request.Invalid";
 
-    /// <summary>A service this one depends on failed (502).</summary>
-    [ErrorCode(ResultStatus.BadGateway, "A service the API depends on failed; try again later.", General = true)]
-    public const string UpstreamFailed = "Upstream.Failed";
+    /// <summary>A service this one depends on failed (502); the same code as <see cref="UpstreamErrorCodes.Failed"/>, which the catalog documents.</summary>
+    [Obsolete("Use UpstreamErrorCodes.Failed (ResultHandler.ErrorCodes); this alias is removed in 17.0.")]
+    public const string UpstreamFailed = UpstreamErrorCodes.Failed;
 
-    /// <summary>A service this one depends on did not answer in time (504).</summary>
-    [ErrorCode(ResultStatus.GatewayTimeout, "A service the API depends on didn't answer in time; try again later.", General = true)]
-    public const string UpstreamTimeout = "Upstream.Timeout";
+    /// <summary>A service this one depends on did not answer in time (504); the same code as <see cref="UpstreamErrorCodes.Timeout"/>, which the catalog documents.</summary>
+    [Obsolete("Use UpstreamErrorCodes.Timeout (ResultHandler.ErrorCodes); this alias is removed in 17.0.")]
+    public const string UpstreamTimeout = UpstreamErrorCodes.Timeout;
 
     /// <summary>An unexpected error (500).</summary>
     [ErrorCode(ResultStatus.InternalServerError, "Something unexpected failed on the server; report the traceId if it keeps happening.", General = true)]

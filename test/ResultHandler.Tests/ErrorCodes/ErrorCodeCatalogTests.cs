@@ -46,6 +46,16 @@ public class ErrorCodeCatalogTests
     }
 
     [Fact]
+    public void Catalog_HasTheUpstreamCodesOnce()
+    {
+        var catalog = new ErrorCodeCatalog(new ErrorCodeCatalogOptions().Assemblies);
+
+        Assert.Equal(502, catalog.Find(UpstreamErrorCodes.Failed)?.Status);
+        Assert.Equal(504, catalog.Find(UpstreamErrorCodes.Timeout)?.Status);
+        Assert.Single(catalog.All, entry => entry.Code == UpstreamErrorCodes.Failed);
+    }
+
+    [Fact]
     public void AddAssemblyTree_FollowsReferencesWithTheGivenPrefix()
     {
         var options = new ErrorCodeCatalogOptions().AddAssemblyTree(typeof(TestErrorCodes).Assembly, "ResultHandler");

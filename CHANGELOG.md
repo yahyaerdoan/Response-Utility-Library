@@ -8,6 +8,24 @@ From 16.0.0 on, the packages follow [Semantic Versioning](https://semver.org/): 
 API or to the JSON the packages write only come in a major version, each listed here with migration notes;
 minor versions add features and patch versions fix bugs. The packages always share a version.
 
+## [16.5.0]
+
+### Added
+- `UpstreamErrorCodes.Failed` (`"Upstream.Failed"`, 502, general) and `UpstreamErrorCodes.Timeout` (`"Upstream.Timeout"`, 504,
+  general) in `ResultHandler.ErrorCodes`, so application code that calls a provider (payments, domains, email) can return the
+  same codes the exception handler sends without depending on `ResultHandler.AspNetCore`.
+
+### Changed
+- `ResultErrorCodes.UpstreamFailed` and `ResultErrorCodes.UpstreamTimeout` now equal the new constants; their values are
+  unchanged and the catalog lists each code once, documented on `UpstreamErrorCodes`. The exception handler uses the new
+  constants.
+- Package validation baseline moves to 16.4.0; the 16.3 and 16.4 APIs are marked shipped and the 16.4 `WithCode` suppression
+  is gone.
+
+### Deprecated
+- `ResultErrorCodes.UpstreamFailed` and `ResultErrorCodes.UpstreamTimeout`: use `UpstreamErrorCodes.Failed` and
+  `UpstreamErrorCodes.Timeout`. The aliases are removed in 17.0.
+
 ## [16.4.0]
 
 ### Added
