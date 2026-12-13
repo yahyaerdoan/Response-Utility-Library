@@ -38,7 +38,7 @@ public sealed class ErrorCodeCatalog
     private static ErrorCodeDescription Describe(string code, ErrorCodeAttribute attribute)
     {
         var status = (int)attribute.Status.ToHttpStatusCode();
-        return new ErrorCodeDescription(code, status, ReasonPhrases.GetReasonPhrase(status), attribute.Description, attribute.General);
+        return new ErrorCodeDescription(code, status, ReasonPhrases.GetReasonPhrase(status), attribute.Description, attribute.General) { Deprecated = attribute.Deprecated };
     }
 
     private static IEnumerable<Type> TypesOf(Assembly assembly)

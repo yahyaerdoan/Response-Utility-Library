@@ -5,7 +5,7 @@
     <PackageId>ResponseResultHandler</PackageId>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Title>Response Result Handler</Title>
-    <Version>16.4.0</Version>
+    <Version>16.5.0</Version>
     <Product>ResponseResultHandler</Product>
     <Description>The Result pattern for .NET: an immutable result with an HTTP-mappable status, a title and detail, errors keyed by field and optional data, plus Map, Bind, Ensure and Combine to chain them without exceptions. No dependencies.</Description>
     <PackageIcon>ResultHandlerIcon.png</PackageIcon>

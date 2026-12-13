@@ -79,7 +79,7 @@ internal sealed class ProblemExampleTransformer : IOpenApiOperationTransformer
 
     private static string? CodeFor(ErrorCodeCatalog catalog, int status, List<string> subjects)
     {
-        var candidates = catalog.All.Where(entry => entry.Status == status)
+        var candidates = catalog.All.Where(entry => entry.Status == status && !entry.Deprecated)
             .OrderBy(entry => entry.Code.EndsWith(".NotFound", StringComparison.Ordinal) ? 0 : 1)
             .ToList();
 

@@ -11,6 +11,7 @@ using Microsoft.Extensions.Logging;
 using ResultHandler.AspNetCore.Exceptions;
 using ResultHandler.AspNetCore.Extensions;
 using ResultHandler.Core.Base;
+using ResultHandler.ErrorCodes;
 using ResultHandler.Facade;
 using Xunit;
 
@@ -21,9 +22,9 @@ public class ResultExceptionHandlerTests
     public static TheoryData<Exception, string> BuiltInCodes() => new()
     {
         { new BadHttpRequestException("Failed to bind parameter \"Guid id\" from \"abc\"."), ResultErrorCodes.InvalidRequest },
-        { new HttpRequestException("Connection refused."), ResultErrorCodes.UpstreamFailed },
-        { new TimeoutException(), ResultErrorCodes.UpstreamTimeout },
-        { new TaskCanceledException("Timed out.", new TimeoutException()), ResultErrorCodes.UpstreamTimeout },
+        { new HttpRequestException("Connection refused."), UpstreamErrorCodes.Failed },
+        { new TimeoutException(), UpstreamErrorCodes.Timeout },
+        { new TaskCanceledException("Timed out.", new TimeoutException()), UpstreamErrorCodes.Timeout },
         { new InvalidOperationException(), ResultErrorCodes.ServerError },
     };
 

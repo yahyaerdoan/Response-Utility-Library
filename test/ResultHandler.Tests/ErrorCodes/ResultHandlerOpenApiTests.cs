@@ -40,7 +40,7 @@ public class ResultHandlerOpenApiTests
     }
 
     [Fact]
-    public async Task FailureExamples_UseTheOperationsOwnCode_ElseAGeneralOne_AndLinkTheirType()
+    public async Task FailureExamples_UseTheOperationsOwnCode_ElseAGeneralOne_AndLinkTheirType_NeverADeprecatedOne()
     {
         using var document = await OpenApiDocumentAsync();
         var responses = document.RootElement.GetProperty("paths").GetProperty("/widgets/{id}").GetProperty("get").GetProperty("responses");
@@ -55,6 +55,7 @@ public class ResultHandlerOpenApiTests
 
         var invalid = Example(responses, "422");
         Assert.Equal("Validation Failed", invalid.GetProperty("title").GetString());
+        Assert.Equal("Validation.Failed", invalid.GetProperty("code").GetString());
         Assert.Equal(JsonValueKind.Object, invalid.GetProperty("errors").ValueKind);
     }
 

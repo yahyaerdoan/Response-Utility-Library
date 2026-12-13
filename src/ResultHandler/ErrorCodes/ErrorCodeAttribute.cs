@@ -28,4 +28,8 @@ public sealed class ErrorCodeAttribute(ResultStatus status, string description) 
     /// <summary>Whether any endpoint can answer with the code (authentication, validation, rate limiting, server errors), rather than only the
     /// endpoints of the code's own subject.</summary>
     public bool General { get; set; }
+
+    /// <summary>Whether the code is no longer sent. It stays in the catalog so clients that branch on it keep working; the description
+    /// should name what replaced it. A code is removed only in a major version.</summary>
+    public bool Deprecated { get; set; }
 }

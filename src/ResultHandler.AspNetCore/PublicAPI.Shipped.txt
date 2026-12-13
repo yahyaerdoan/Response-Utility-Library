@@ -1,8 +1,14 @@
 #nullable enable
 const ResultHandler.AspNetCore.Exceptions.ResultErrorCodes.InvalidRequest = "Request.Invalid" -> string!
 const ResultHandler.AspNetCore.Exceptions.ResultErrorCodes.ServerError = "Server.Error" -> string!
+const ResultHandler.AspNetCore.Exceptions.ResultErrorCodes.UnknownErrorCode = "ErrorCode.Unknown" -> string!
 const ResultHandler.AspNetCore.Exceptions.ResultErrorCodes.UpstreamFailed = "Upstream.Failed" -> string!
 const ResultHandler.AspNetCore.Exceptions.ResultErrorCodes.UpstreamTimeout = "Upstream.Timeout" -> string!
+const ResultHandler.AspNetCore.Extensions.ResultProblemFields.Code = "code" -> string!
+const ResultHandler.AspNetCore.Extensions.ResultProblemFields.TraceId = "traceId" -> string!
+override ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.Equals(object? obj) -> bool
+override ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.GetHashCode() -> int
+override ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.ToString() -> string!
 ResultHandler.AspNetCore.Envelopes.ResultEnvelope
 ResultHandler.AspNetCore.Envelopes.ResultEnvelope.Code.get -> string?
 ResultHandler.AspNetCore.Envelopes.ResultEnvelope.Code.init -> void
@@ -19,6 +25,37 @@ ResultHandler.AspNetCore.Envelopes.ResultEnvelope<TData>
 ResultHandler.AspNetCore.Envelopes.ResultEnvelope<TData>.ResultData.get -> TData?
 ResultHandler.AspNetCore.Envelopes.ResultEnvelope<TData>.ResultData.init -> void
 ResultHandler.AspNetCore.Envelopes.ResultEnvelope<TData>.ResultEnvelope() -> void
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalog
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalog.All.get -> System.Collections.Generic.IReadOnlyCollection<ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription!>!
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalog.ErrorCodeCatalog(System.Collections.Generic.IEnumerable<System.Reflection.Assembly!>! assemblies) -> void
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalog.Find(string! code) -> ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription?
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalogOptions
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalogOptions.AddAssembly(System.Reflection.Assembly! assembly) -> ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalogOptions!
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalogOptions.AddAssemblyTree(System.Reflection.Assembly! root, params string![]! namePrefixes) -> ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalogOptions!
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalogOptions.Assemblies.get -> System.Collections.Generic.IReadOnlyList<System.Reflection.Assembly!>!
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalogOptions.DocumentationUrl(Microsoft.AspNetCore.Http.HttpRequest! request, string! code) -> string!
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalogOptions.ErrorCodeCatalogOptions() -> void
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalogOptions.LinkProblemTypes.get -> bool
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalogOptions.LinkProblemTypes.set -> void
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalogOptions.Path.get -> string!
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalogOptions.Path.set -> void
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalogServiceCollectionExtensions
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.<Clone>$() -> ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription!
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.Code.get -> string!
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.Code.init -> void
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.Deconstruct(out string! Code, out int Status, out string! Title, out string! Description, out bool General) -> void
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.Description.get -> string!
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.Description.init -> void
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.Equals(ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription? other) -> bool
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.ErrorCodeDescription(string! Code, int Status, string! Title, string! Description, bool General) -> void
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.General.get -> bool
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.General.init -> void
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.Status.get -> int
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.Status.init -> void
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.Title.get -> string!
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.Title.init -> void
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeEndpointRouteBuilderExtensions
 ResultHandler.AspNetCore.Exceptions.ResultErrorCodes
 ResultHandler.AspNetCore.Exceptions.ResultExceptionHandlerOptions
 ResultHandler.AspNetCore.Exceptions.ResultExceptionHandlerOptions.ExposeExceptionMessages.get -> bool
@@ -34,6 +71,7 @@ ResultHandler.AspNetCore.Extensions.EnvelopedResponseConventionExtensions
 ResultHandler.AspNetCore.Extensions.ResultExceptionHandlerServiceCollectionExtensions
 ResultHandler.AspNetCore.Extensions.ResultModelStateMvcBuilderExtensions
 ResultHandler.AspNetCore.Extensions.ResultProblemDetailsServiceCollectionExtensions
+ResultHandler.AspNetCore.Extensions.ResultProblemFields
 ResultHandler.AspNetCore.Extensions.ResultProblemsConventionExtensions
 ResultHandler.AspNetCore.OpenApi.ResultProblemDetails
 ResultHandler.AspNetCore.OpenApi.ResultProblemDetails.Code.get -> string?
@@ -47,6 +85,10 @@ ResultHandler.AspNetCore.OpenApi.ResultValidationProblemDetails.Code.set -> void
 ResultHandler.AspNetCore.OpenApi.ResultValidationProblemDetails.ResultValidationProblemDetails() -> void
 ResultHandler.AspNetCore.OpenApi.ResultValidationProblemDetails.TraceId.get -> string?
 ResultHandler.AspNetCore.OpenApi.ResultValidationProblemDetails.TraceId.set -> void
+static ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalogServiceCollectionExtensions.AddErrorCodeCatalog(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<ResultHandler.AspNetCore.ErrorCodes.ErrorCodeCatalogOptions!>? configure = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.operator !=(ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription? left, ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription? right) -> bool
+static ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.operator ==(ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription? left, ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription? right) -> bool
+static ResultHandler.AspNetCore.ErrorCodes.ErrorCodeEndpointRouteBuilderExtensions.MapErrorCodes(this Microsoft.AspNetCore.Routing.IEndpointRouteBuilder! endpoints) -> Microsoft.AspNetCore.Routing.RouteGroupBuilder!
 static ResultHandler.AspNetCore.Extensions.AspNetCoreResultExtensions.ToActionResult(this ResultHandler.Core.Abstractions.IOperationResult! result, Microsoft.AspNetCore.Http.HttpContext? httpContext = null) -> Microsoft.AspNetCore.Mvc.IActionResult!
 static ResultHandler.AspNetCore.Extensions.AspNetCoreResultExtensions.ToActionResult<T>(this ResultHandler.Core.Abstractions.IOperationResult<T>! result, Microsoft.AspNetCore.Http.HttpContext? httpContext = null) -> Microsoft.AspNetCore.Mvc.IActionResult!
 static ResultHandler.AspNetCore.Extensions.AspNetCoreResultExtensions.ToActionResultAsync(this System.Threading.Tasks.Task<ResultHandler.Core.Abstractions.IOperationResult!>! resultTask) -> System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult!>!
