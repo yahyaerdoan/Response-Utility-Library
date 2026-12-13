@@ -1,4 +1,6 @@
 #nullable enable
+ResultHandler.ErrorCodes.ErrorCodeAttribute.Deprecated.get -> bool
+ResultHandler.ErrorCodes.ErrorCodeAttribute.Deprecated.set -> void
 ResultHandler.ErrorCodes.UpstreamErrorCodes
 const ResultHandler.ErrorCodes.UpstreamErrorCodes.Failed = "Upstream.Failed" -> string!
 const ResultHandler.ErrorCodes.UpstreamErrorCodes.Timeout = "Upstream.Timeout" -> string!

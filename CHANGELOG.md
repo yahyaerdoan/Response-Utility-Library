@@ -14,6 +14,9 @@ minor versions add features and patch versions fix bugs. The packages always sha
 - `UpstreamErrorCodes.Failed` (`"Upstream.Failed"`, 502, general) and `UpstreamErrorCodes.Timeout` (`"Upstream.Timeout"`, 504,
   general) in `ResultHandler.ErrorCodes`, so application code that calls a provider (payments, domains, email) can return the
   same codes the exception handler sends without depending on `ResultHandler.AspNetCore`.
+- `ErrorCodeAttribute.Deprecated`: marks a code that is no longer sent but stays in the catalog, so clients that branch on it
+  keep working. `ErrorCodeDescription.Deprecated` carries it; the catalog's JSON writes `"deprecated": true` only for such
+  codes, and OpenAPI failure examples never pick one.
 
 ### Changed
 - `ResultErrorCodes.UpstreamFailed` and `ResultErrorCodes.UpstreamTimeout` now equal the new constants; their values are

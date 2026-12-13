@@ -11,5 +11,8 @@ public static class TestErrorCodes
     [ErrorCode(ResultStatus.Conflict, "The widget is locked.")]
     public const string WidgetLocked = "Widget.Locked";
 
+    [ErrorCode(ResultStatus.UnprocessableContent, "Replaced by Validation.Failed.", Deprecated = true)]
+    public const string WidgetInvalid = "Widget.Invalid";
+
     public const string Undocumented = "Widget.Undocumented";
 }

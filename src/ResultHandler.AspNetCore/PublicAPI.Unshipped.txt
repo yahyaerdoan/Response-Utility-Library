@@ -1,1 +1,3 @@
 #nullable enable
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.Deprecated.get -> bool
+ResultHandler.AspNetCore.ErrorCodes.ErrorCodeDescription.Deprecated.init -> void

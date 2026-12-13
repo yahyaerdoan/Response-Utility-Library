@@ -28,6 +28,8 @@ public class ErrorCodeCatalogTests
         Assert.Equal("Not Found", widget.Title);
         Assert.Equal("The widget doesn't exist.", widget.Description);
         Assert.False(widget.General);
+        Assert.False(widget.Deprecated);
+        Assert.True(catalog.Find(TestErrorCodes.WidgetInvalid)?.Deprecated);
         Assert.Null(catalog.Find(TestErrorCodes.Undocumented));
         Assert.True(catalog.Find(ResultErrorCodes.ServerError)?.General);
         Assert.Equal(catalog.All.Select(entry => entry.Code).Order(StringComparer.Ordinal), catalog.All.Select(entry => entry.Code));
@@ -74,6 +76,10 @@ public class ErrorCodeCatalogTests
 
         using var list = JsonDocument.Parse(await client.GetStringAsync("/errors", cancellationToken));
         Assert.Contains(list.RootElement.EnumerateArray(), entry => entry.GetProperty("code").GetString() == TestErrorCodes.WidgetLocked);
+        var legacy = list.RootElement.EnumerateArray().Single(entry => entry.GetProperty("code").GetString() == TestErrorCodes.WidgetInvalid);
+        Assert.True(legacy.GetProperty("deprecated").GetBoolean());
+        var current = list.RootElement.EnumerateArray().Where(entry => entry.GetProperty("code").GetString() != TestErrorCodes.WidgetInvalid);
+        Assert.All(current, entry => Assert.False(entry.TryGetProperty("deprecated", out _)));
 
         using var one = JsonDocument.Parse(await client.GetStringAsync("/errors/Widget.Locked", cancellationToken));
         Assert.Equal(409, one.RootElement.GetProperty("status").GetInt32());
