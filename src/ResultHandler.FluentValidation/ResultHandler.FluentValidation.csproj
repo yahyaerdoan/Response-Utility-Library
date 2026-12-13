@@ -5,7 +5,7 @@
     <PackageId>ResponseResultHandler.FluentValidation</PackageId>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Title>Response Result Handler - FluentValidation</Title>
-    <Version>16.4.0</Version>
+    <Version>16.5.0</Version>
     <Product>ResponseResultHandler.FluentValidation</Product>
     <Description>FluentValidation integration for ResponseResultHandler: turns validation results into field-keyed failed results, and validates Minimal API and MVC requests into RFC 9457 validation Problem Details without MediatR.</Description>
     <PackageIcon>ResultHandlerIcon.png</PackageIcon>

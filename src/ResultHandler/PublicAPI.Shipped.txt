@@ -1,4 +1,5 @@
 #nullable enable
+const ResultHandler.ErrorCodes.ValidationErrorCodes.Failed = "Validation.Failed" -> string!
 override ResultHandler.Core.Base.OperationDataResult<T>.Equals(object? obj) -> bool
 override ResultHandler.Core.Base.OperationDataResult<T>.GetHashCode() -> int
 override ResultHandler.Core.Base.OperationDataResult<T>.IsSuccessful.get -> bool
@@ -96,6 +97,13 @@ ResultHandler.Core.Enums.ResultStatus.UpgradeRequired = 46 -> ResultHandler.Core
 ResultHandler.Core.Enums.ResultStatus.UriTooLong = 36 -> ResultHandler.Core.Enums.ResultStatus
 ResultHandler.Core.Enums.ResultStatus.UseProxy = 19 -> ResultHandler.Core.Enums.ResultStatus
 ResultHandler.Core.Enums.ResultStatus.VariantAlsoNegotiates = 57 -> ResultHandler.Core.Enums.ResultStatus
+ResultHandler.ErrorCodes.ErrorCodeAttribute
+ResultHandler.ErrorCodes.ErrorCodeAttribute.Description.get -> string!
+ResultHandler.ErrorCodes.ErrorCodeAttribute.ErrorCodeAttribute(ResultHandler.Core.Enums.ResultStatus status, string! description) -> void
+ResultHandler.ErrorCodes.ErrorCodeAttribute.General.get -> bool
+ResultHandler.ErrorCodes.ErrorCodeAttribute.General.set -> void
+ResultHandler.ErrorCodes.ErrorCodeAttribute.Status.get -> ResultHandler.Core.Enums.ResultStatus
+ResultHandler.ErrorCodes.ValidationErrorCodes
 ResultHandler.Facade.ErrorCodeExtensions
 ResultHandler.Facade.LocationExtensions
 ResultHandler.Facade.Result

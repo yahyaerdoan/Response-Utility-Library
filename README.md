@@ -251,7 +251,8 @@ only in `detail`, which is text for people. `WithCode` (`ResultHandler.Facade`) 
 machine-readable code that clients can switch on; it is written as the `"code"` extension and carried
 through `Map`/`Bind`/`ToErrorDataResult`. It takes any `IOperationResult`, so a pipeline's generic `TResponse` and
 `Result.Combine`'s result can carry a code too. A validation failure uses `ValidationErrorCodes.Failed` (`"Validation.Failed"`,
-`ResultHandler.ErrorCodes`):
+`ResultHandler.ErrorCodes`), and a failed call to a service you depend on (payments, email, a partner API) uses
+`UpstreamErrorCodes.Failed` (`"Upstream.Failed"`, 502) or `UpstreamErrorCodes.Timeout` (`"Upstream.Timeout"`, 504):
 
 ```csharp
 return Result.Conflict("That slug is already taken.").WithCode("Tenant.SlugTaken");
@@ -309,8 +310,8 @@ app.UseStatusCodePages();
 ```
 
 Set `IncludeErrorCodes` to give the built-in answers a `code` too, so clients can branch on every failure, not
-only the ones you map. The codes are constants on `ResultErrorCodes`; mapped exceptions keep the code their
-mapping sets:
+only the ones you map. The codes are constants on `ResultErrorCodes` and, for the dependency answers, `UpstreamErrorCodes`;
+mapped exceptions keep the code their mapping sets:
 
 | Built-in answer | Status | `code` |
 | --- | --- | --- |
@@ -888,13 +889,18 @@ builder.Services.AddControllers().AddResultValidation();
 ## 15. Error code catalog
 
 A code given with `WithCode` is a contract clients branch on. Document each one on the constant that defines it: the one status it
-comes with and what it tells a client. `General = true` marks codes any endpoint can return.
+comes with and what it tells a client. `General = true` marks codes any endpoint can return. `Deprecated = true` marks a code
+that is no longer sent: it stays in the catalog so clients that branch on it keep working, and its description should name what
+replaced it. Remove a code only in a major version.
 
 ```csharp
 public static class ProductErrorCodes
 {
     [ErrorCode(ResultStatus.NotFound, "The product doesn't exist or was removed.")]
     public const string NotFound = "Product.NotFound";
+
+    [ErrorCode(ResultStatus.NotFound, "Replaced by Product.NotFound.", Deprecated = true)]
+    public const string Missing = "Product.Missing";
 }
 
 return Result.NotFound($"Product {id} was not found.").WithCode(ProductErrorCodes.NotFound);
@@ -910,10 +916,10 @@ app.MapErrorCodes();   // GET /errors, GET /errors/{code}
 ```
 
 `GET /errors/Product.NotFound` answers `{"code":"Product.NotFound","status":404,"title":"Not Found","description":"...","general":false}`,
-and an unknown code is a 404 with `ErrorCode.Unknown`. A failed response whose code is in the catalog links to it:
+and a deprecated code adds `"deprecated":true`. An unknown code is a 404 with `ErrorCode.Unknown`. A failed response whose code is in the catalog links to it:
 `"type": "https://shop.example/errors/Product.NotFound"` (turn off with `LinkProblemTypes = false`). The step runs in
 `CustomizeProblemDetails`, so call `AddErrorCodeCatalog()` after anything that adds codes there. ResultHandler's own codes
-(`ResultErrorCodes`, `ValidationErrorCodes`) are always included; an application constant that defines one of them again replaces
+(`ResultErrorCodes`, `ValidationErrorCodes`, `UpstreamErrorCodes`) are always included; an application constant that defines one of them again replaces
 it, any other code defined twice is an error.
 
 ## 16. OpenAPI documentation
@@ -929,5 +935,5 @@ builder.Services.AddOpenApi(options => options.AddResultHandlerDocumentation(set
 - `ResultStatus` is documented as an integer.
 - Every documented failure gets an example built the way a failed result is written. With the error code catalog registered, the
   example carries a code (one of the operation's own subject when its tags name one, `Product.NotFound` under `"Products"`, else a
-  general code for the status) and its `"type"` links to the code's documentation.
+  general code for the status; never a deprecated one) and its `"type"` links to the code's documentation.
 

@@ -5,7 +5,7 @@
     <PackageId>ResponseResultHandler.AspNetCore.OpenApi</PackageId>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Title>Response Result Handler - OpenAPI</Title>
-    <Version>16.4.0</Version>
+    <Version>16.5.0</Version>
     <Product>ResponseResultHandler.AspNetCore.OpenApi</Product>
     <Description>Microsoft.AspNetCore.OpenApi integration for ResponseResultHandler: documents the success envelopes and Problem Details exactly as they are written (required members, nothing null, descriptions) and gives every documented failure a filled-in example with a code from the error code catalog.</Description>
     <PackageIcon>ResultHandlerIcon.png</PackageIcon>
