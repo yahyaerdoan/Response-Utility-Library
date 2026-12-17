@@ -11,7 +11,9 @@
     <PackageIcon>ResultHandlerIcon.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>aspnetcore openapi problem-details rfc9457 error-codes result-pattern</PackageTags>
-    <PackageReleaseNotes>v16.4 - No changes in this package. Versions move together; see CHANGELOG.md.
+    <PackageReleaseNotes>v16.5.1 - Targets .NET 11 (Microsoft.OpenApi 3) as well as .NET 10. See CHANGELOG.md.
+
+v16.4 - No changes in this package. Versions move together; see CHANGELOG.md.
 
 v16.3 - First release: options.AddResultHandlerDocumentation() for Microsoft.AspNetCore.OpenApi. See CHANGELOG.md.</PackageReleaseNotes>
   </PropertyGroup>

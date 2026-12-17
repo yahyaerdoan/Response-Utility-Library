@@ -18,7 +18,7 @@ This repository is four NuGet packages sharing this README; all but the core pac
 dotnet add package ResponseResultHandler
 dotnet add package ResponseResultHandler.AspNetCore   # optional: IActionResult / RFC 9457 adapter
 dotnet add package ResponseResultHandler.FluentValidation   # optional: FluentValidation integration
-dotnet add package ResponseResultHandler.AspNetCore.OpenApi   # optional: OpenAPI documentation (.NET 10)
+dotnet add package ResponseResultHandler.AspNetCore.OpenApi   # optional: OpenAPI documentation (.NET 10 and 11)
 ```
 
 See [`CHANGELOG.md`](CHANGELOG.md) for what changed between versions.
@@ -924,7 +924,7 @@ it, any other code defined twice is an error.
 
 ## 16. OpenAPI documentation
 
-`ResponseResultHandler.AspNetCore.OpenApi` (.NET 10, Microsoft.AspNetCore.OpenApi) documents what this library writes:
+`ResponseResultHandler.AspNetCore.OpenApi` (.NET 10 and 11, Microsoft.AspNetCore.OpenApi) documents what this library writes:
 
 ```csharp
 builder.Services.AddOpenApi(options => options.AddResultHandlerDocumentation(settings => settings.EveryProblemHasCode = true));

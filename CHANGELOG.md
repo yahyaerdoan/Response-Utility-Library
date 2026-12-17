@@ -8,6 +8,14 @@ From 16.0.0 on, the packages follow [Semantic Versioning](https://semver.org/): 
 API or to the JSON the packages write only come in a major version, each listed here with migration notes;
 minor versions add features and patch versions fix bugs. The packages always share a version.
 
+## [16.5.1]
+
+### Fixed
+- `ResponseResultHandler.AspNetCore.OpenApi` targets .NET 11 as well as .NET 10. On .NET 11, ASP.NET Core OpenApi uses
+  Microsoft.OpenApi 3, and the .NET 10 build failed there with `MissingMethodException` (`IOpenApiResponse.get_Content`)
+  when the document was generated. Failure examples are written only to inline media types; a referenced one is left as
+  it is. No API changes.
+
 ## [16.5.0]
 
 ### Added
