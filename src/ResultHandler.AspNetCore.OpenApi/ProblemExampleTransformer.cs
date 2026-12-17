@@ -34,9 +34,11 @@ internal sealed class ProblemExampleTransformer : IOpenApiOperationTransformer
         var subjects = Subjects(operation.Tags?.Select(tag => tag.Name ?? string.Empty) ?? []);
         var instance = "/" + context.Description.RelativePath;
 
+        // OpenAPI 3.x types Content values as IOpenApiMediaType, whose Example is read-only; a referenced media type is left as it is.
         foreach (var (key, response) in operation.Responses ?? [])
         {
-            if (int.TryParse(key, out var status) && status >= 400 && response.Content is { } content && content.TryGetValue(ProblemJson, out var media))
+            if (int.TryParse(key, out var status) && status >= 400 && response.Content is { } content
+                && content.TryGetValue(ProblemJson, out var found) && found is OpenApiMediaType media)
             {
                 var code = catalog is null ? null : CodeFor(catalog, status, subjects);
                 var type = code is not null && request is not null && catalogOptions is { LinkProblemTypes: true } ? catalogOptions.DocumentationUrl(request, code) : null;
